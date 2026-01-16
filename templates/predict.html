@@ -1,0 +1,125 @@
+<!-- templates/predict.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Predict Exam Score</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="predict-page">
+    <div class="predict-card">
+        <div class="page-header">
+            <h2>Exam Score Predictor</h2>
+            <p class="subtitle">Fill in the details to get your predicted performance</p>
+        </div>
+
+        <form method="POST" autocomplete="off" class="predict-form">
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Age</label>
+                    <input type="number" name="age" min="16" max="60" required placeholder="18">
+                </div>
+                <div class="form-group half">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="" disabled selected>Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Course</label>
+                <select name="course" required>
+                    <option value="" disabled selected>Select your course</option>
+                    <option value="b.sc">B.Sc</option>
+                    <option value="bca">BCA</option>
+                    <option value="diploma">Diploma</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Study Hours / Day</label>
+                    <input type="number" step="0.1" name="study_hours" min="0" max="24" required placeholder="4.5">
+                </div>
+                <div class="form-group half">
+                    <label>Class Attendance (%)</label>
+                    <input type="number" step="0.1" name="class_attendance" min="0" max="100" required placeholder="85">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Sleep Hours</label>
+                    <input type="number" step="0.1" name="sleep_hours" min="0" max="24" required placeholder="7.5">
+                </div>
+                <div class="form-group half">
+                    <label>Sleep Quality</label>
+                    <select name="sleep_quality" required>
+                        <option value="" disabled selected>Select quality</option>
+                        <option value="poor">Poor</option>
+                        <option value="average">Average</option>
+                        <option value="good">Good</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Internet Access</label>
+                <select name="internet_access" required>
+                    <option value="" disabled selected>Select</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Primary Study Method</label>
+                <select name="study_method" required>
+                    <option value="" disabled selected>Select method</option>
+                    <option value="self-study">Self Study</option>
+                    <option value="group study">Group Study</option>
+                    <option value="online videos">Online Videos</option>
+                    <option value="coaching">Coaching</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>Facility Rating</label>
+                    <select name="facility_rating" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group half">
+                    <label>Exam Difficulty</label>
+                    <select name="exam_difficulty" required>
+                        <option value="" disabled selected>Select level</option>
+                        <option value="easy">Easy</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large">Predict My Score</button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="/logout" class="logout-link">Logout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

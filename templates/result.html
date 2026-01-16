@@ -1,0 +1,47 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="result-page">
+    <div class="result-card">
+        <div class="page-header">
+            <h2>Your Predicted Score</h2>
+            <p class="subtitle">Here's how you might perform based on your inputs</p>
+        </div>
+
+        <div class="result {{ css_class }}">
+            <div class="score-container">
+                <div class="score">{{ prediction }}</div>
+                <span class="score-label">/ 100</span>
+            </div>
+
+            <div class="category-badge">{{ category | upper }}</div>
+
+            <p class="result-message">{{ message }}</p>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-bar-fill" data-score="{{ prediction }}"></div>
+                </div>
+                <div class="progress-label">{{ prediction }}%</div>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            <a href="/predict" class="btn btn-primary">Predict Again</a>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/app.js" defer></script>
+</body>
+</html>

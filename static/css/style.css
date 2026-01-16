@@ -1,0 +1,454 @@
+/* =============================================
+   MODERN DARK GLASSMORPHISM UI - 2025/2026
+   Exam Score Predictor App - COMPLETE STYLE
+   Result Page: Version 1 + Improved Gradient Action Buttons (Option 1)
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+/* Page wrappers */
+.auth-page,
+.predict-page,
+.result-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+/* Main card container */
+.auth-card,
+.predict-card,
+.result-card {
+    background: rgba(30, 41, 59, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 540px;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-card:hover,
+.predict-card:hover,
+.result-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 35px 80px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Headers */
+.auth-header,
+.page-header {
+    text-align: center;
+    margin-bottom: 2.2rem;
+}
+
+h2 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 0.98rem;
+}
+
+/* Forms */
+.auth-form,
+.predict-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.form-group label {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    margin-bottom: 0.35rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group.half {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* Input & Select */
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.95rem 1rem 0.95rem 2.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 10px;
+    background: rgba(51, 65, 85, 0.45);
+    color: #f1f5f9;
+    font-size: 0.97rem;
+    transition: all 0.22s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #60a5fa;
+    background: rgba(51, 65, 85, 0.65);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+}
+
+/* General Button styles */
+.btn {
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.03rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;          /* Prevent underline */
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -8px rgba(59, 130, 246, 0.5);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #475569;
+    color: #cbd5e1;
+}
+
+.btn-outline:hover {
+    background: rgba(71, 85, 105, 0.25);
+    border-color: #64748b;
+    color: #f1f5f9;
+}
+
+/* Alerts / Flash messages */
+.alert {
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-bottom: 1.4rem;
+}
+
+.alert.success { background: rgba(34, 197, 94, 0.18); color: #86efac; border-left: 5px solid #22c55e; }
+.alert.error   { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-left: 5px solid #ef4444; }
+
+/* Footer / Links */
+.auth-footer {
+    text-align: center;
+    margin-top: 1.8rem;
+    font-size: 0.94rem;
+    color: #94a3b8;
+}
+
+.auth-footer a,
+.logout-link {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-footer a:hover,
+.logout-link:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+.logout-link {
+    color: #f87171;
+}
+
+/* ──────────────────────────────────────────────
+   RESULT PAGE - VERSION 1 (Premium Gradient + Glow)
+   ────────────────────────────────────────────── */
+
+.result {
+    position: relative;
+    padding: 2.8rem 2.2rem;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(30,41,59,0.75), rgba(15,23,42,0.85));
+    border: 1px solid rgba(96,165,250,0.18);
+    box-shadow: 
+        0 10px 30px -10px rgba(0,0,0,0.6),
+        inset 0 0 0 1px rgba(96,165,250,0.08);
+    overflow: hidden;
+    margin: 2rem 0;
+}
+
+.result::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 20%, rgba(96,165,250,0.12) 0%, transparent 40%);
+    pointer-events: none;
+    animation: gentlePulse 12s infinite alternate ease-in-out;
+}
+
+@keyframes gentlePulse {
+    0%   { opacity: 0.4; transform: scale(1); }
+    100% { opacity: 0.7; transform: scale(1.15); }
+}
+
+/* Score */
+.score-container {
+    position: relative;
+    margin: 1.2rem 0 2rem;
+}
+
+.score {
+    font-size: 7.8rem;
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -6px;
+    background: linear-gradient(90deg, #60a5fa, #a5b4fc, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 16px rgba(96,165,250,0.45));
+}
+
+/* Category badge */
+.category-badge {
+    display: inline-block;
+    padding: 0.7rem 1.8rem;
+    border-radius: 999px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    margin: 0.8rem 0 1.6rem;
+    color: #e2e8f0;
+}
+
+.excellent .category-badge { background: rgba(34,197,94,0.25); border-color: #22c55e60; color: #86efac; }
+.average   .category-badge { background: rgba(245,158,11,0.25); border-color: #f59e0b60; color: #fbbf24; }
+.poor      .category-badge { background: rgba(239,68,68,0.25); border-color: #ef444460; color: #fca5a5; }
+
+/* Message */
+.result-message {
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin: 1.2rem 0 2rem;
+}
+
+/* Progress bar */
+.progress-container {
+    margin: 1.8rem 0 2.5rem;
+}
+
+.progress-bar {
+    height: 18px;
+    background: rgba(51,65,85,0.5);
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa, #a5b4fc);
+    border-radius: 999px;
+    transition: width 1.8s cubic-bezier(0.22, 0.81, 0.01, 0.99);
+    box-shadow: 0 0 25px rgba(96,165,250,0.7);
+}
+
+.progress-label {
+    text-align: right;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #93c5fd;
+    margin-top: 0.7rem;
+}
+
+/* ──────────────────────────────────────────────
+   IMPROVED ACTION BUTTONS - OPTION 1 (Gradient + Lift)
+   No underline on button text
+   ────────────────────────────────────────────── */
+
+.result-actions {
+    display: flex;
+    gap: 1.4rem;
+    justify-content: center;
+    margin-top: 2.6rem;
+    flex-wrap: wrap;
+}
+
+.result-actions .btn {
+    min-width: 160px;
+    padding: 1.1rem 2rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px -8px rgba(0,0,0,0.4);
+    text-decoration: none !important;     /* Force remove any underline */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-actions .btn-primary {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+    background-size: 200% auto;
+    color: white;
+}
+
+.result-actions .btn-primary:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(59,130,246,0.55);
+}
+
+.result-actions .btn-outline {
+    background: rgba(71,85,105,0.25);
+    border: 1.5px solid rgba(96,165,250,0.35);
+    color: #93c5fd;
+    backdrop-filter: blur(8px);
+}
+
+.result-actions .btn-outline:hover {
+    background: rgba(96,165,250,0.15);
+    border-color: #60a5fa;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(96,165,250,0.35);
+}
+
+/* =============================================
+   MODERN & STYLISH FLASH MESSAGES (Login & Register)
+   ============================================= */
+
+.messages-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flash-message {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.28);
+    transition: all 0.3s ease;
+}
+
+.flash-message:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+}
+
+.icon-wrapper {
+    font-size: 1.55rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* Success state */
+.flash-message.success {
+    background: rgba(34,197,94,0.24);
+    color: #86efac;
+    border-color: rgba(34,197,94,0.45);
+}
+
+.flash-message.success .icon-wrapper {
+    color: #22c55e;
+}
+
+/* Error state */
+.flash-message.error {
+    background: rgba(239,68,68,0.24);
+    color: #fca5a5;
+    border-color: rgba(239,68,68,0.45);
+}
+
+.flash-message.error .icon-wrapper {
+    color: #ef4444;
+}
+
+.message-text {
+    flex: 1;
+    word-break: break-word;
+}
+
+.flash-message {
+    /* ... existing styles ... */
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
