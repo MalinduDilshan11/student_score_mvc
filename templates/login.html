@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Login</title>
+    <title>Edu Predict - Login</title>
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
 </head>
 <body>
 
-<div class="auth-page">
+<div class="auth-page login-page">
     <div class="auth-card">
         <div class="auth-header">
-            <h2>Welcome Back</h2>
-            <p class="subtitle">Please enter your credentials to continue</p>
+            <div class="brand-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>Edu Predict</h2>
+            <p class="subtitle">Sign in to your account and predict your exam success</p>
         </div>
 
         <!-- Modern Flash Messages -->
@@ -38,26 +42,35 @@
 
         <form method="POST" action="/login" autocomplete="off" class="auth-form">
             <div class="form-group">
-                <label for="email">Email</label>
+                <label for="email">
+                    <span class="label-icon"><i class="fas fa-envelope"></i></span>
+                    Email
+                </label>
                 <div class="input-wrapper">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" id="email" name="email" required autocomplete="off" placeholder="your.email@example.com">
+                    <input type="email" id="email" name="email" required autocomplete="off" placeholder="you@example.com">
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="password">Password</label>
+                <label for="password">
+                    <span class="label-icon"><i class="fas fa-lock"></i></span>
+                    Password
+                </label>
                 <div class="input-wrapper">
                     <i class="fas fa-lock"></i>
-                    <input type="password" id="password" name="password" required autocomplete="new-password" placeholder="••••••••">
+                    <input type="password" id="password" name="password" required autocomplete="new-password" placeholder="Enter your password">
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i>
+                Login
+            </button>
         </form>
 
         <div class="auth-footer">
-            <p>Don't have an account? <a href="/register">Create one</a></p>
+            <p>Don't have an account?<br> <a href="/register">Join Now!</a></p>
         </div>
     </div>
 </div>
@@ -68,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function() {
     messages.forEach(function(msg) {
         setTimeout(function() {
             msg.style.opacity = '0';
-            msg.style.transform = 'translateY(-12px)';
+            msg.style.transform = 'translateY(-20px)';
             setTimeout(function() {
                 msg.remove();
             }, 400);
